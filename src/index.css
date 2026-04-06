@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 15%;
+
+    --primary: 210 10% 15%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 5% 96%;
+    --secondary-foreground: 210 10% 15%;
+
+    --muted: 210 5% 96%;
+    --muted-foreground: 210 5% 45%;
+
+    --accent: 220 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Phenix premium assistant colors */
+    --phenix-cream: 35 100% 98%;
+    --phenix-sage: 145 25% 88%;
+    --phenix-sage-dark: 145 30% 75%;
+    --phenix-charcoal: 220 15% 15%;
+    --phenix-charcoal-light: 220 10% 35%;
+    --phenix-gold: 38 92% 70%;
+    --phenix-gold-dark: 38 85% 60%;
+    --phenix-accent: 195 100% 92%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 5% 90%;
+    --input: 210 5% 90%;
+    --ring: 220 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* TensorBlock geometric elements */
+    --grid-primary: 210 5% 88%;
+    --grid-secondary: 210 3% 92%;
+    --wireframe: 220 100% 50%;
+    --wireframe-muted: 220 30% 70%;
+    --surface-elevated: 0 0% 98%;
+    --surface-subtle: 210 5% 97%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 15% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 210 15% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 210 15% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 210 15% 8%;
+
+    --secondary: 210 10% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 210 10% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 220 100% 50%;
+    --accent-foreground: 210 15% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 210 10% 20%;
+    --input: 210 10% 20%;
+    --ring: 220 100% 50%;
+
+    /* Dark mode geometric elements */
+    --grid-primary: 210 10% 18%;
+    --grid-secondary: 210 8% 22%;
+    --wireframe: 220 100% 50%;
+    --wireframe-muted: 220 30% 40%;
+    --surface-elevated: 210 15% 12%;
+    --surface-subtle: 210 12% 14%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-light;
+    font-family: system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-normal;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .geometric-grid {
+    background-image: 
+      linear-gradient(hsl(var(--grid-primary)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-primary)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  .wireframe-box {
+    border: 1px solid hsl(var(--wireframe-muted));
+    position: relative;
+  }
+  
+  .wireframe-box::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid hsl(var(--wireframe-muted));
+    border-radius: 2px;
+    opacity: 0.3;
+  }
+  
+  .surface-elevated {
+    background: hsl(var(--surface-elevated));
+  }
+  
+  .surface-subtle {
+    background: hsl(var(--surface-subtle));
+  }
+  
+  /* Voice recording wave animation */
+  @keyframes wave-flow {
+    0%, 100% { 
+      transform: scaleY(0.5); 
+    }
+    50% { 
+      transform: scaleY(1.5); 
+    }
+  }
+
+  /* Call orb ripple animation */
+  @keyframes ripple-expand {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .ripple-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid hsl(var(--phenix-gold));
+    animation: ripple-expand 2.4s ease-out infinite;
+  }
+  .ripple-delay-1 { animation-delay: 0.4s; }
+  .ripple-delay-2 { animation-delay: 0.8s; }
+  .ripple-fast { animation-duration: 1.6s; }
+  .ripple-slow { animation-duration: 2.8s; }
+}

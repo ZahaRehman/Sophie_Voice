@@ -1,0 +1,16 @@
+project_id = "hyqujtbpvmjaxkiupksd"
+
+[functions.eleven_test_connection]
+verify_jwt = false
+
+[functions.eleven_get_signed_url]
+verify_jwt = false
+
+[functions.eleven_get_conversation]
+verify_jwt = false
+
+[functions.eleven_send_message]
+verify_jwt = false
+
+[functions.upload-to-gcs]
+verify_jwt = false
